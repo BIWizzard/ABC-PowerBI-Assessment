@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Wins Implementation | Power BI Assessment</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">← Assessment Overview</a> / <a href="working-session.html">Working Session</a>
+            </nav>
+            <h1>Quick Wins Implementation Guide</h1>
+            <p class="subtitle">Immediate Actionable Fixes with Code Samples</p>
+            <p class="session-info">Implementation-Ready Solutions • 1-4 Hours Each</p>
+        </div>
+    </div>
+
+    <div class="container presentation-container" id="main-content">
+        
+        <div class="implementation-overview">
+            <h2>Implementation Overview</h2>
+            <div class="overview-stats">
+                <div class="overview-stat">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Quick Fixes</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="stat-number">8-12</div>
+                    <div class="stat-label">Hours Total</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="stat-number">P0-P2</div>
+                    <div class="stat-label">Priority Levels</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Ready to Implement</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Priority 0: Critical Fixes -->
+        <div class="priority-section p0">
+            <div class="priority-header">
+                <span class="priority-badge p0">P0</span>
+                <h2>Critical Fixes - Start Here</h2>
+                <div class="timeline">Immediate (1-2 hours each)</div>
+            </div>
+
+            <!-- Green Line Cutoff Fix -->
+            <div class="quick-win-card critical">
+                <div class="win-header">
+                    <div class="win-icon">📊</div>
+                    <div class="win-info">
+                        <h3>Fix Green Line Cutoff on Productivity Chart</h3>
+                        <div class="win-meta">
+                            <span class="time-estimate">1 hour</span>
+                            <span class="complexity">Low</span>
+                            <span class="risk">Low</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="win-content">
+                    <div class="problem-description">
+                        <h4>Current Issue</h4>
+                        <p>Line extends to end of month even when no data exists, creating misleading current month visualization.</p>
+                    </div>
+                    
+                    <div class="code-solution">
+                        <h4>💡 DAX Solution</h4>
+                        <div class="code-block">
+                            <pre><code class="language-dax">// Add to existing measure or create new one
+Productivity Line = 
+VAR MaxDataDate = MAX('--Business Days'[Date])
+VAR CurrentDate = TODAY()
+VAR CutoffDate = MIN(MaxDataDate, CurrentDate)
+RETURN
+IF(
+    MAX('Date'[Date]) <= CutoffDate,
+    [Daily Productivity],
+    BLANK()
+)</code></pre>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                    </div>
+                    
+                    <div class="implementation-steps">
+                        <h4>Implementation Steps</h4>
+                        <div class="step-list">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <span class="step-text">Locate the productivity line measure in the model</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <span class="step-text">Add date filtering logic using the DAX above</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <span class="step-text">Test with current month data</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <span class="step-text">Validate historical months still display correctly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Y-Axis Goal Line Fix -->
+            <div class="quick-win-card critical">
+                <div class="win-header">
+                    <div class="win-icon">⚠️</div>
+                    <div class="win-info">
+                        <h3>Y-Axis 90% Goal Line Workaround</h3>
+                        <div class="win-meta">
+                            <span class="time-estimate">2 hours</span>
+                            <span class="complexity">Medium</span>
+                            <span class="risk">Low</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="win-content">
+                    <div class="problem-description">
+                        <h4>Current Issue</h4>
+                        <p>Cannot add constant line to secondary Y-axis in engagement chart. Users cannot see when performance drops below 90% threshold.</p>
+                    </div>
+                    
+                    <div class="solution-options">
+                        <h4>💡 Solution Options</h4>
+                        
+                        <div class="option-card preferred">
+                            <div class="option-header">
+                                <h5>Option A: Simple DAX Measure (Recommended)</h5>
+                                <span class="difficulty">Easy</span>
+                            </div>
+                            <div class="code-block">
+                                <pre><code class="language-dax">// Create as a new measure
+Goal Line 90% = 0.9
+
+// Add this measure as a line to your chart
+// Configure to use primary Y-axis</code></pre>
+                                <button class="copy-btn">Copy</button>
+                            </div>
+                        </div>
+                        
+                        <div class="option-card">
+                            <div class="option-header">
+                                <h5>Option B: Dynamic Reference Line</h5>
+                                <span class="difficulty">Advanced</span>
+                            </div>
+                            <div class="code-block">
+                                <pre><code class="language-dax">Engagement Goal Series = 
+CALCULATE(
+    0.9,
+    ALL('Date'),
+    FILTER('Date', 'Date'[Date] <= TODAY())
+)</code></pre>
+                                <button class="copy-btn">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="implementation-steps">
+                        <h4>Implementation Steps</h4>
+                        <div class="step-list">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <span class="step-text">Create new measure using Option A (simpler)</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <span class="step-text">Add to engagement chart as additional line series</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <span class="step-text">Format line color (red for goal threshold)</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <span class="step-text">Test across different filter contexts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tooltip Implementation -->
+            <div class="quick-win-card critical">
+                <div class="win-header">
+                    <div class="win-icon">🔧</div>
+                    <div class="win-info">
+                        <h3>Non-Obstructive Tooltip Implementation</h3>
+                        <div class="win-meta">
+                            <span class="time-estimate">2-3 hours</span>
+                            <span class="complexity">Medium</span>
+                            <span class="risk">Low</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="win-content">
+                    <div class="problem-description">
+                        <h4>Current Issue</h4>
+                        <p>Current tooltips block underlying data on Current Snapshot page. Users lose visibility when viewing metric definitions.</p>
+                        <div class="daniel-quote">
+                            <em>"It'll be cool if I could have a tooltip over every single one of those things that explain the metric"</em> - Daniel
+                        </div>
+                    </div>
+                    
+                    <div class="tooltip-solution">
+                        <h4>💡 Report Page Tooltip Solution</h4>
+                        
+                        <div class="tooltip-specs">
+                            <h5>Quick Tooltip Template</h5>
+                            <div class="spec-grid">
+                                <div class="spec-item">
+                                    <strong>Page Size:</strong> 200x100 px
+                                </div>
+                                <div class="spec-item">
+                                    <strong>Background:</strong> White, 30% transparency
+                                </div>
+                                <div class="spec-item">
+                                    <strong>Border:</strong> Light gray, 1px
+                                </div>
+                                <div class="spec-item">
+                                    <strong>Font:</strong> 8-10pt for readability
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-template">
+                            <h5>Content Structure</h5>
+                            <div class="template-example">
+                                <div class="template-line"><strong>Metric Name</strong> (Bold, 10pt)</div>
+                                <div class="template-line">Definition text (8pt)</div>
+                                <div class="template-line"><em>Calculation method</em> (7pt, italic)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="priority-metrics">
+                            <h5>Metrics Needing Tooltips (Priority Order)</h5>
+                            <div class="metrics-grid">
+                                <div class="metric-item">
+                                    <span class="metric-name">Panel Size</span>
+                                    <span class="metric-desc">Total members assigned to provider</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-name">% Engaged</span>
+                                    <span class="metric-desc">Members seen in last 150 days</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-name">ADK/EDK/RADK per 1000</span>
+                                    <span class="metric-desc">Diagnostic rates per 1000 members</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-name">HFU7</span>
+                                    <span class="metric-desc">Hospital follow-up within 7 days</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-name">Productivity Goal</span>
+                                    <span class="metric-desc">Expected encounters adjusted by FTE%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="implementation-steps">
+                        <h4>Implementation Steps</h4>
+                        <div class="step-list">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <span class="step-text">Create dedicated tooltip page (mark as hidden)</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <span class="step-text">Configure page size to 200x100 pixels</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <span class="step-text">Add metric definitions for top 5 metrics</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <span class="step-text">Test tooltip positioning and readability</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Priority 1: Data Fixes -->
+        <div class="priority-section p1">
+            <div class="priority-header">
+                <span class="priority-badge p1">P1</span>
+                <h2>Data Quality Fixes</h2>
+                <div class="timeline">Sprint 1 (2-4 hours each)</div>
+            </div>
+
+            <!-- Provider Name Standardization -->
+            <div class="quick-win-card moderate">
+                <div class="win-header">
+                    <div class="win-icon">🏷️</div>
+                    <div class="win-info">
+                        <h3>Provider Name Standardization</h3>
+                        <div class="win-meta">
+                            <span class="time-estimate">2 hours</span>
+                            <span class="complexity">Medium</span>
+                            <span class="risk">Medium</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="win-content">
+                    <div class="problem-description">
+                        <h4>Affected Records</h4>
+                        <ul>
+                            <li><strong>Tom McCoy / Thomas McCoy</strong></li>
+                            <li><strong>Deborah Simmons / Deb Simmons</strong></li>
+                            <li><strong>Mike / Michael</strong> (CEO)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="code-solution">
+                        <h4>💡 Power Query Solution (Temporary Fix)</h4>
+                        <div class="code-block">
+                            <pre><code class="language-m">// Add to FTE% table transformation
+= Table.ReplaceValue(
+    PreviousStep,
+    each [Provider Name],
+    each 
+        if Text.Contains([Provider Name], "Tom McCoy") or 
+           Text.Contains([Provider Name], "Thomas McCoy") 
+        then "Thomas McCoy"
+        else if Text.Contains([Provider Name], "Deb") and 
+                Text.Contains([Provider Name], "Simmons")
+        then "Deborah Simmons"
+        else if ([Provider Name] = "Mike" or [Provider Name] = "Michael") and 
+                [Role] = "CEO"
+        then "Michael"
+        else [Provider Name],
+    Replacer.ReplaceText,
+    {"Provider Name"}
+)</code></pre>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                    </div>
+                    
+                    <div class="long-term-plan">
+                        <h4>📋 Long-term Action Plan</h4>
+                        <div class="action-items">
+                            <div class="action-item">
+                                <span class="action-icon">📄</span>
+                                <span class="action-text">Create data quality rules document</span>
+                            </div>
+                            <div class="action-item">
+                                <span class="action-icon">🔄</span>
+                                <span class="action-text">Submit request to source system team</span>
+                            </div>
+                            <div class="action-item">
+                                <span class="action-icon">📊</span>
+                                <span class="action-text">Track in data governance log</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referrals Chart Optimization -->
+            <div class="quick-win-card moderate">
+                <div class="win-header">
+                    <div class="win-icon">📈</div>
+                    <div class="win-info">
+                        <h3>Referrals Chart Quick Optimization</h3>
+                        <div class="win-meta">
+                            <span class="time-estimate">1 hour</span>
+                            <span class="complexity">Low</span>
+                            <span class="risk">Low</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="win-content">
+                    <div class="problem-description">
+                        <h4>Current Issue</h4>
+                        <p>Mixed scales causing confusion - large referral totals vs small action item counts on same chart.</p>
+                    </div>
+                    
+                    <div class="code-solution">
+                        <h4>💡 DAX Measures for Focused Action Items</h4>
+                        <div class="code-block">
+                            <pre><code class="language-dax">// Show only action items that need attention
+Referrals Action Items = 
+[Return to Provider] + [Required Doc Review]
+
+// Keep context with average per day
+Avg Referrals Per Day = 
+DIVIDE(
+    [Total Referrals Ordered],
+    [Business Days Completed],
+    0
+)</code></pre>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                    </div>
+                    
+                    <div class="visual-config">
+                        <h4>Visual Configuration</h4>
+                        <div class="config-grid">
+                            <div class="config-item">
+                                <strong>Primary Y-Axis:</strong> Action item counts (bars)
+                            </div>
+                            <div class="config-item">
+                                <strong>Secondary Y-Axis:</strong> Average per day (line)
+                            </div>
+                            <div class="config-item">
+                                <strong>Remove:</strong> Total referrals from bars
+                            </div>
+                            <div class="config-item">
+                                <strong>Focus:</strong> Items requiring provider action
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Implementation Tracking -->
+        <div class="tracking-section">
+            <h2>Implementation Tracking</h2>
+            <div class="tracking-table">
+                <div class="tracking-header">
+                    <div class="col-fix">Fix</div>
+                    <div class="col-time">Time</div>
+                    <div class="col-priority">Priority</div>
+                    <div class="col-status">Status</div>
+                    <div class="col-notes">Notes</div>
+                </div>
+                
+                <div class="tracking-row p0">
+                    <div class="col-fix">Green Line Cutoff</div>
+                    <div class="col-time">1 hour</div>
+                    <div class="col-priority"><span class="badge p0">P0</span></div>
+                    <div class="col-status"><span class="status ready">Ready</span></div>
+                    <div class="col-notes">Test with August data</div>
+                </div>
+                
+                <div class="tracking-row p0">
+                    <div class="col-fix">Y-Axis Goal Line</div>
+                    <div class="col-time">2 hours</div>
+                    <div class="col-priority"><span class="badge p0">P0</span></div>
+                    <div class="col-status"><span class="status ready">Ready</span></div>
+                    <div class="col-notes">Try Option A first</div>
+                </div>
+                
+                <div class="tracking-row p0">
+                    <div class="col-fix">Tooltips</div>
+                    <div class="col-time">3 hours</div>
+                    <div class="col-priority"><span class="badge p0">P0</span></div>
+                    <div class="col-status"><span class="status ready">Ready</span></div>
+                    <div class="col-notes">Start with top 5 metrics</div>
+                </div>
+                
+                <div class="tracking-row p1">
+                    <div class="col-fix">Name Standardization</div>
+                    <div class="col-time">2 hours</div>
+                    <div class="col-priority"><span class="badge p1">P1</span></div>
+                    <div class="col-status"><span class="status ready">Ready</span></div>
+                    <div class="col-notes">Document for source team</div>
+                </div>
+                
+                <div class="tracking-row p1">
+                    <div class="col-fix">Referrals Chart</div>
+                    <div class="col-time">1 hour</div>
+                    <div class="col-priority"><span class="badge p1">P1</span></div>
+                    <div class="col-status"><span class="status ready">Ready</span></div>
+                    <div class="col-notes">Simple visual change</div>
+                </div>
+            </div>
+            
+            <div class="total-summary">
+                <div class="summary-stat">
+                    <strong>Total P0 Effort:</strong> 6 hours
+                </div>
+                <div class="summary-stat">
+                    <strong>Total P1 Effort:</strong> 3 hours
+                </div>
+                <div class="summary-stat">
+                    <strong>Expected Impact:</strong> High user satisfaction improvement
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Mitigation -->
+        <div class="risk-section">
+            <h2>⚠️ Risk Mitigation & Testing Protocol</h2>
+            <div class="risk-grid">
+                <div class="risk-card">
+                    <h3>Before Making Changes</h3>
+                    <ul>
+                        <li>✅ Backup current .pbix file</li>
+                        <li>✅ Document current measure definitions</li>
+                        <li>✅ Screenshot current visuals for comparison</li>
+                        <li>✅ Note current performance metrics</li>
+                    </ul>
+                </div>
+                
+                <div class="risk-card">
+                    <h3>Testing Protocol</h3>
+                    <ul>
+                        <li>🧪 Test in development environment first</li>
+                        <li>📊 Validate with subset of data</li>
+                        <li>🔍 Check all dependent measures</li>
+                        <li>👥 User acceptance testing with stakeholders</li>
+                    </ul>
+                </div>
+                
+                <div class="risk-card">
+                    <h3>Success Validation</h3>
+                    <ul>
+                        <li>📈 Run report performance test</li>
+                        <li>💬 Get user feedback on tooltip usability</li>
+                        <li>✅ Verify all calculations unchanged</li>
+                        <li>📝 Document any new issues discovered</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-nav">
+                <a href="working-session.html">← Back to Working Session</a>
+                <a href="semantic-model.html">Next: Semantic Model Analysis →</a>
+            </div>
+            <p>&copy; 2025 ABC Healthcare - Quick Wins Implementation Guide</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Initialize code copy functionality and progress tracking
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCodeCopyButtons();
+            initializeProgressTracking();
+        });
+    </script>
+</body>
+</html>
